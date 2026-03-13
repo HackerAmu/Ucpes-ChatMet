@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatMet – OTP Signup</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script type="text/javascript">
+        (function() {
+            // Aapki Public Key initialization
+            emailjs.init("srHijPWceoz0gNNnw"); 
+        })();
+    </script>
+    
+    <style>
+        #otp-section { display: none; margin-top: 15px; }
+    </style>
+</head>
+<body class="body-clr">
+    <div class="header">
+        <span class="pill brand">Ucpes&nbsp;&nbsp;ChatMet</span>
+    </div>
+
+    <div class="center">
+        <div class="card">
+            <h2>ChatMet</h2>
+            <div class="small">Create an Account</div>
+            
+            <form id="signupForm">
+                <input class="input" type="email" id="email" placeholder="Enter Email address" required>
+                
+                <button class="btn primary" type="button" id="sendOtpBtn" onclick="handleSendOTP()">Send OTP</button>
+
+                <div id="otp-section">
+                    <input class="input" type="text" id="otp" placeholder="Enter 6-digit OTP" maxlength="6">
+                    <button class="btn primary" type="button" onclick="verifyOTP()">Verify & Signup</button>
+                </div>
+
+                <div class="divider">OR</div>
+                
+                <div class="btn-img">
+                    <a href="phone-registration.html" class="btn1">
+                        <img src="phone.svg" alt="phone-image">Continue With Phone
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let generatedOTP;
+
+        function handleSendOTP() {
+            const email = document.getElementById("email").value;
+            const sendBtn = document.getElementById("sendOtpBtn");
+
+            if (!email || !email.includes("@")) return alert("Please enter a valid email");
+
+            sendBtn.innerText = "Sending...";
+            sendBtn.disabled = true;
+
+            // 6-digit OTP generate karein
+            generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+            const templateParams = {
+                email: email,      
+                passcode: generatedOTP 
+            };
+
+            // EmailJS Send call
+            emailjs.send('service_pbdqr76', 'template_mlq7x54', templateParams)
+                .then(function() {
+                    alert("OTP sent to " + email);
+                    document.getElementById("otp-section").style.display = "block";
+                    sendBtn.style.display = "none";
+                    document.getElementById("email").readOnly = true;
+                }, function(error) {
+                    alert("Failed to send OTP. Check if Service/Template IDs are correct.");
+                    console.log("Error:", error);
+                    sendBtn.innerText = "Send OTP";
+                    sendBtn.disabled = false;
+                });
+        }
+
+        function verifyOTP() {
+            const userOtp = document.getElementById("otp").value;
+            const email = document.getElementById("email").value;
+
+            if (userOtp == generatedOTP) {
+                alert("Verification Successful!");
+                
+                // Database logic
+                const formData = new FormData();
+                formData.append('identifier', email);
+                formData.append('type', 'signup');
+
+                fetch('auth.php', { method: 'POST', body: formData })
+                .then(res => res.text())
+                .then(data => {
+                    if(data.trim() === "success") {
+                        window.location.href = "email-login.html";
+                    } else {
+                        alert("Database Error: " + data);
+                    }
+                })
+                .catch(err => alert("auth.php file not found on server. Please create it."));
+            } else {
+                alert("Invalid OTP, try again.");
+            }
+        }
+    </script>
+</body>
+</html>

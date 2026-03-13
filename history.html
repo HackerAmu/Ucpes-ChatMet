@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WelCome To ChatMet</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<div class="header">
+  <span class="pill brand">Ucpes&nbsp;&nbsp;ChatMet</span>
+</div>
+<div class="about">
+  <a href="chat.html"><img alt src="left-arrow.png"/></a>
+ <a href="chat.html">Back to Home</a>
+ </div>
+<div id="historyList" style="padding:15px;"></div>
+
+<button onclick="clearHistory()" style="margin:15px;">Clear History</button>
+
+<script>
+function loadHistory(){
+  const list = document.getElementById("historyList");
+  let history = JSON.parse(localStorage.getItem("chatHistory")) || [];
+
+  if(history.length === 0){
+    list.innerHTML = "<p>No history found</p>";
+    return;
+  }
+
+  history.reverse().forEach(item=>{
+    const div = document.createElement("div");
+    div.style.borderBottom = "1px solid #ccc";
+    div.style.padding = "8px";
+    div.innerHTML = `<b>${item.message}</b><br><small>${item.time}</small>`;
+    list.appendChild(div);
+  });
+}
+
+function clearHistory(){
+  localStorage.removeItem("chatHistory");
+  location.reload();
+}
+
+loadHistory();
+</script>
+
+</body></html>

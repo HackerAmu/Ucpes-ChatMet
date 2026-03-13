@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <header class="app-header">
+    <div class="app-name">UCPES ChatMet</div>
+    <a href="first.html">
+    <button class="login-btn">Login</button></a>
+  </header>
+   <section class="college-name">
+    UMA CHARAN PATTNAIK ENGINEERING SCHOOL, BERHAMPUR
+  </section>
+<section class="college-image">
+    <img src="college-img.png" alt="College Image">
+  </section>
+
+    <script>
+if (localStorage.getItem("isLoggedIn") === "true") {
+  window.location.href = "chat.html";
+}
+</script>
+
+
+</body>
+</html>
+

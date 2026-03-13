@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatMet - Google Login</title>
+
+  <!-- Google Identity Script -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #33aaf2;
+    }
+
+    .header {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .pill {
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 80px);
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card h2 {
+      margin-bottom: 5px;
+    }
+
+    .small {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .divider {
+      margin: 20px 0;
+      color: #aaa;
+    }
+
+    .btn {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .primary {
+      background: #33aaf2;
+      color: white;
+    }
+
+    .btn1 {
+      display: block;
+      text-decoration: none;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      color: #333;
+    }
+  </style>
+
+  <!-- Auto login -->
+  <script>
+    if (localStorage.getItem("loggedIn") === "true") {
+      window.location.href = "chat.html";
+    }
+  </script>
+</head>
+
+<body>
+
+  
+  <div class="header"> 
+          <span class="pill brand">Ucpes&nbsp;&nbsp;ChatMet</span>
+          </div>
+
+  <div class="center">
+    <div class="card">
+      <h2>ChatMet</h2>
+      <div class="small">Sign in with Google</div>
+
+      <!-- 🔴 Replace YOUR_CLIENT_ID -->
+      <div id="g_id_onload"
+           data-client_id="448129636879-46cj46kgt1eaegatkbmgv7mqfcv96rbf.apps.googleusercontent.com"
+           data-callback="handleCredentialResponse"
+           data-auto_prompt="false">
+      </div>
+
+      <div class="g_id_signin"
+           data-type="standard"
+           data-size="large"
+           data-theme="outline"
+           data-text="continue_with"
+           data-shape="rectangular"
+           data-logo_alignment="left">
+      </div>
+
+      <div id="user-info" style="display:none; margin-top:20px;">
+        <p>Welcome, <b><span id="user-email"></span></b></p>
+        <button class="btn primary" onclick="redirectToChat()">Proceed to Chat</button>
+      </div>
+
+      <div class="divider">OR</div>
+      <a href="index.html" class="btn1">Back to Main Login</a>
+    </div>
+  </div>
+
+  <script>
+    function handleCredentialResponse(response) {
+      const payload = JSON.parse(atob(response.credential.split('.')[1]));
+
+      const email = payload.email;
+      document.getElementById("user-email").innerText = email;
+      document.getElementById("user-info").style.display = "block";
+
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("loggedIn", "true");
+
+      console.log("Logged in:", email);
+    }
+
+    function redirectToChat() {
+      window.location.href = "chat.html";
+    }
+
+
+    function handleCredentialResponse(response) {
+  const payload = JSON.parse(atob(response.credential.split('.')[1]));
+  const email = payload.email;
+
+  localStorage.setItem("userEmail", email);
+  // Key ko "isLoggedIn" rakhein taaki baaki pages ise pehchan sakein
+  localStorage.setItem("isLoggedIn", "true"); 
+
+  document.getElementById("user-email").innerText = email;
+  document.getElementById("user-info").style.display = "block";
+}
+  
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatMet – Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOGIN CHECK ================= -->
+<script>
+const email = localStorage.getItem("userEmail");
+const phone = localStorage.getItem("userPhone");
+
+if (!email && !phone) {
+    window.location.replace("index.html");
+}
+</script>
+<div class="header">
+    <span class="pill brand">Ucpes&nbsp;&nbsp;ChatMet</span>
+</div>
+<div class="navbar">
+    <a href="gemini.html">AI</a>
+    <a href="newchat.html">New Chat +</a>
+    <a href="history.html">History</a>
+    <a href="account.html">Account</a>
+    <a href="about.html">About</a>
+</div>
+<div class="center">
+    <div class="chatwrap">
+        <div class="chathead">ChatBox</div>
+
+        <div id="msgs" class="chatmsgs"></div>
+
+        <div class="chatbar">
+            <input id="msg" type="text" placeholder="Type a message..." onkeypress="handleKey(event)">
+            <button onclick="sendMsg()">Send</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+function add(role, text) {
+    const wrap = document.getElementById('msgs');
+    const d = document.createElement('div');
+    d.className = 'msg ' + role;
+    d.innerHTML = text;   
+    wrap.appendChild(d);
+    wrap.scrollTop = wrap.scrollHeight;
+}
+
+function sendMsg() {
+    const i = document.getElementById('msg');
+    const t = i.value.trim();
+    if (!t) return;
+
+    add('me', t);
+    i.value = '';
+
+    fetch("search.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "query=" + encodeURIComponent(t)
+    })
+    .then(res => res.text())
+    .then(data => {
+        if (data.trim() === "") {
+            add('bot', "🤖 No response from server");
+        } else {
+            add('bot', data);
+        }
+    })
+    .catch(() => {
+        add('bot', "❌ Server error");
+    });
+}
+
+function handleKey(e) {
+    if (e.key === 'Enter') sendMsg();
+}
+
+/* ================= LOGOUT ================= */
+function logout() {
+    localStorage.removeItem("userEmail");
+    window.location.replace("index.html");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html> 
+<head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatMet – Welcome Back</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-clr">
+    <div class="header"> 
+        <span class="pill brand">Ucpes&nbsp;&nbsp;ChatMet</span>
+    </div> 
+    <div class="center"> 
+        <div class="card">
+            <h2>ChatMet</h2>
+            <div class="small">Welcome Back</div>
+            
+           <form id="loginForm" onsubmit="event.preventDefault(); loginUser();"> 
+    <input name="identifier" id="email" class="input" type="email" placeholder="Enter Email address" required>
+    
+    <button class="btn primary" type="submit">Submit</button>
+        
+                <div class="divider">OR</div> 
+                <div class="btn-img">
+                    <a href="phone-login.html" class="btn1"> 
+                        <img src="phone.svg" alt="phone-image">Continue With Phone</a>
+                </div>
+                <div class="btn-img">
+                    <a href="google-login.html" class="btn1">
+                        <img src="google.svg" alt="google-image"> Continue With Google</a>
+                </div>
+            </form> 
+        </div> 
+    </div>
+
+    <script>
+function loginUser() {
+    const email = document.getElementById("email").value;
+
+    const formData = new FormData();
+    formData.append('identifier', email);
+    formData.append('type', 'login');
+
+    fetch('auth.php', { method: 'POST', body: formData })
+    .then(res => res.text())
+    .then(data => {
+        if (data.trim() === "success") {
+
+            //  FORCE STORE
+            localStorage.setItem("userEmail", email);
+            localStorage.removeItem("userPhone");
+
+            console.log("Saved Email:", localStorage.getItem("userEmail"));
+
+            window.location.replace("chat.html");
+        } else {
+            alert("Aap register nahi hain! Pehle signup karein.");
+        }
+    });
+}
+</script>
+
+</body>
+</html>

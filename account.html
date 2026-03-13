@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account – ChatMet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <span class="pill brand">Ucpes&nbsp;&nbsp;ChatMet</span>
+</div>
+
+<div class="about">
+    <a href="chat.html">
+        <img src="left-arrow.png" alt="Back"/>
+    </a>
+    <a href="chat.html">Back to Home</a>
+</div>
+
+<div class="acc-info">
+    <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+    <p><strong>Phone number:</strong> <span id="phone">Loading...</span></p>
+    <p class="lo" onclick="logout()">Logout</p>
+</div>
+
+<script>
+/* ================= AUTH CHECK ================= */
+if (!localStorage.getItem("userEmail") && !localStorage.getItem("userPhone")) {
+    window.location.replace("index.html");
+}
+
+/* ================= SHOW USER INFO ================= */
+const email = localStorage.getItem("userEmail");
+const phone = localStorage.getItem("userPhone");
+
+document.getElementById("email").innerText =
+    email ? email : "Not available";
+
+document.getElementById("phone").innerText =
+    phone ? phone : "Not available";
+
+/* ================= LOGOUT ================= */
+function logout() {
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("userPhone");
+    window.location.replace("index.html");
+}
+</script>
+
+</body>
+</html>

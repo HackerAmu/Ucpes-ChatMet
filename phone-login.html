@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatMet – Phone Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="body-clr">
+
+<div class="center">
+    <div class="card">
+        <h2>ChatMet</h2>
+        <div class="small">Welcome Back (Phone)</div>
+
+        <form onsubmit="event.preventDefault(); loginUser();">
+            <input id="phone" class="input" type="tel" placeholder="Enter your phone number" required>
+            <button class="btn primary" type="submit" id="submitBtn">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function loginUser() {
+    let phone = document.getElementById("phone").value.trim();
+    const btn = document.getElementById("submitBtn");
+
+    if (phone.length < 10) {
+        alert("Enter valid phone number");
+        return;
+    }
+
+    // ✅ SAME FORMAT AS SIGNUP
+    if (!phone.startsWith("+91")) {
+        phone = "+91" + phone;
+    }
+
+    btn.disabled = true;
+
+    const formData = new FormData();
+    formData.append("identifier", phone);
+    formData.append("type", "phone"); // 🔥 SAME AS SIGNUP
+
+    fetch("auth.php", { method: "POST", body: formData })
+    .then(res => res.text())
+    .then(data => {
+        if (data.trim() === "success") {
+
+            // ✅ LOGIN STATE SAVE
+            localStorage.setItem("userPhone", phone);
+            localStorage.removeItem("userEmail");
+
+            window.location.replace("chat.html");
+
+        } else {
+            alert("Aap registered nahi hain! Pehle Signup karein.");
+            window.location.replace("phone-registration.html");
+        }
+    });
+}
+</script>
+
+</body>
+</html>
